@@ -108,3 +108,33 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 3000);
 }
+
+
+
+
+
+const menuToggle = document.querySelector(".menu-toggle");
+const headerMenu = document.querySelector("#header-menu");
+
+function closeMenu() {
+    headerMenu.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = headerMenu.classList.toggle("open");
+
+    menuToggle.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+headerMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+});

@@ -113,7 +113,10 @@ img {
     cursor: pointer;
 
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
 
+.btn:hover {
+    transform: translateY(-2px);
 }
 
 .btn-ghost {
@@ -244,6 +247,7 @@ hr::after {
 
 .header {
     position: sticky;
+    top: 0;
     z-index: 1000;
     background-color: white;
     height: fit-content;
@@ -273,6 +277,16 @@ hr::after {
 
 .header-nav-link {
     padding: 12px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-nav-link:hover {
+    border: 1px solid black;
+    color: var(--color-primary);
+}
+
+.menu-toggle {
+    display: none;
 }
 
 /* HERO */
@@ -438,7 +452,6 @@ hr::after {
     cursor: not-allowed;
 }
 
-
 .container-contact {
     flex: 1;
     background-color: #303336;
@@ -596,8 +609,316 @@ hr::after {
     color: #94A3B8;
 }
 
+/** RESPONSIVE **/
+
+@media (max-width: 1024px) {
+    :root {
+        --text-h1: 5rem;
+        --text-h2: 3rem;
+    }
+
+    .alignment {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .hero-title {
+        font-size: var(--text-h1);
+        line-height: 1;
+    }
+
+    .about-us {
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .container-about-us-left img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    #services-list {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .container-contact {
+        padding: 40px;
+        gap: 2rem;
+    }
+
+    .footer-top {
+        gap: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --text-h1: 3rem;
+        --text-h2: 2.5rem;
+        --text-xl: 1.25rem;
+    }
+
+    html {
+        scroll-padding-top: 72px;
+    }
+
+    .alignment {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .section {
+        min-height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .header {
+        min-height: 72px;
+    }
+
+    .header-icon {
+        display: block;
+        max-height: 44px;
+        width: auto;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+
+        width: 28px;
+        height: 28px;
+        padding: 0;
+
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        flex: 0 0 1.5px;
+        width: 16px;
+        height: 1.5px;
+        background-color: black;
+        border-radius: 1px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(4.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-4.5px) rotate(-45deg);
+    }
+
+    .header-right {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        background-color: white;
+        padding: 24px 20px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    .header-right.open {
+        display: flex;
+    }
+
+    .header-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .header-nav-link {
+        display: block;
+        padding: 12px;
+    }
+
+    .header-right .btn {
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .hero {
+        min-height: 500px;
+        gap: 2rem;
+    }
+
+    .hero-title {
+        font-size: var(--text-h1);
+        line-height: 1;
+    }
+
+    .container-controls {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .about-us {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2rem;
+    }
+
+    .container-about-us-left,
+    .container-about-us-right {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .container-about-us-left img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .container-about-us-right {
+        gap: 2rem;
+    }
+
+    .container-bring-to-table {
+        gap: 1rem;
+    }
+
+    .feature {
+        gap: 0.75rem;
+    }
+
+    .services {
+        gap: 1.5rem;
+    }
+
+    #services-list {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .service {
+        padding: 24px;
+        gap: 1.5rem;
+    }
+
+    .container-move-freight-1 {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        gap: 1.5rem;
+    }
+
+    .container-contact {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+        margin: 0;
+        gap: 2rem;
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-right img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .footer {
+        padding-top: 48px;
+        padding-bottom: 32px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3rem;
+    }
+
+    .footer-left {
+        gap: 1rem;
+    }
+
+    .footer-navigation {
+        width: 100%;
+    }
+
+    .footer-nav {
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --text-h1: 2.5rem;
+        --text-h2: 2rem;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero-title {
+        font-size: var(--text-h1);
+        line-height: 1;
+    }
+
+    .section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .service {
+        padding: 20px;
+    }
+
+    .container-move-freight-1 {
+        padding: 20px;
+    }
+
+    .container-contact {
+        padding: 20px;
+    }
+
+    .footer {
+        padding-top: 40px;
+        padding-bottom: 24px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .menu-toggle span,
+    .toast {
+        transition: none;
     }
 }
